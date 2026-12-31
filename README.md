@@ -42,12 +42,20 @@ flowchart LR
 
 ---
 
-## Prerequisites
+## Prerequisites & Packed Dependencies
 
-- **Node.js** `22.19+` and **HyperFrames** (`npx hyperframes`)
-- **Python** `3.10+`
-- **FFmpeg** & **FFprobe** on `PATH`
-- *(Optional for Stage 1)*: Blender MCP, RemBG, Real-ESRGAN, EffectCraft
+This repository packs:
+- **Bundled Font**: `fonts/NotoSansBengali-Variable.ttf` (SIL OFL 1.1, `fonts/OFL.txt`) for HarfBuzz-shaped Bangla juktakkhor rendering without relying on system or CDN fonts.
+- **Node/HyperFrames Manifest**: `package.json` (`node >= 22.19.0`, `hyperframes` dependency, npm helper scripts).
+- **Python Manifest**: `pyproject.toml` & `requirements.txt` (Python `>= 3.10` stdlib-only for core scripts; optional `[cutout]` extra for `rembg`).
+- **FFmpeg & FFprobe**: Required on `PATH` for 2-pass EBU R128 normalization & stream verification.
+- *(Optional Stage 1 tools)*: Blender MCP, `rembg`, `Real-ESRGAN`, `EffectCraft`.
+
+Verify your environment at any time with:
+
+```bash
+py scripts/check_deps.py
+```
 
 ---
 
@@ -138,7 +146,14 @@ hyperframes-cinematic-studio/
 ├── README.md                       # Project documentation
 ├── LICENSE                         # MIT License
 ├── .gitignore
+├── package.json                    # Node/HyperFrames dependency manifest
+├── pyproject.toml                  # Python package & CLI entry points
+├── requirements.txt                # Python dependency notes & optional extras
+├── fonts/
+│   ├── NotoSansBengali-Variable.ttf # Bundled Bangla variable font (OFL)
+│   └── OFL.txt                     # SIL Open Font License
 └── scripts/
+    ├── check_deps.py               # Required & optional dependency verifier
     ├── audit_gsap_svg.py           # GSAP, SVG & determinism hygiene gate
     ├── render_delivery_1080p.py    # 1080p 30fps CFR + 2-pass EBU R128 render
     └── test_scripts.py             # Unit tests

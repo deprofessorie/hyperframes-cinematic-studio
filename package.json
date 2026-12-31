@@ -1,0 +1,18 @@
+{
+  "name": "hyperframes-cinematic-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "6-stage AI-agent skill and automation toolkit for 1080p cinematic animated videos with HyperFrames/HTML+GSAP",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "hyperframes": "latest"
+  },
+  "scripts": {
+    "check-deps": "py scripts/check_deps.py",
+    "audit": "py scripts/audit_gsap_svg.py",
+    "render": "py scripts/render_delivery_1080p.py",
+    "test": "py -m unittest discover -s scripts -p \"test_*.py\" -v"
+  }
+}

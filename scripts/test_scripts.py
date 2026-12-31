@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from audit_gsap_svg import audit_file
+from check_deps import check_all, parse_semver
 from render_delivery_1080p import build_pass2_cmd, parse_loudnorm_stats
 
 
@@ -80,6 +81,15 @@ class TestRenderDelivery(unittest.TestCase):
         self.assertIn("yuv420p", cmd)
         self.assertIn("320k", cmd)
         self.assertTrue(any("linear=true" in arg for arg in cmd))
+
+
+class TestCheckDeps(unittest.TestCase):
+    def test_parse_semver_and_bundled_font(self) -> None:
+        self.assertEqual(parse_semver("v24.24.0"), (24, 24, 0))
+        self.assertEqual(parse_semver("v22.19.1"), (22, 19, 1))
+        skill_root = Path(__file__).resolve().parent.parent
+        statuses = {s.name: s for s in check_all(skill_root)}
+        self.assertTrue(statuses["bundled-font-noto-bengali"].ok)
 
 
 if __name__ == "__main__":

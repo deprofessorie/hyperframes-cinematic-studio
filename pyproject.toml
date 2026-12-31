@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyperframes-cinematic-studio"
+version = "1.0.0"
+description = "6-stage AI-agent skill and automation toolkit for 1080p cinematic animated videos with HyperFrames/HTML+GSAP"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+cutout = ["rembg>=2.0.50"]
+
+[project.scripts]
+hf-audit-gsap = "scripts.audit_gsap_svg:main"
+hf-render-1080p = "scripts.render_delivery_1080p:main"
+hf-check-deps = "scripts.check_deps:main"
