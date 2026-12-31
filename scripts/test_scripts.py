@@ -80,6 +80,7 @@ class TestRenderDelivery(unittest.TestCase):
         cmd = build_pass2_cmd("ffmpeg", Path("in.mp4"), Path("out.mp4"), -14.0, -1.0, 30, stats)
         self.assertIn("yuv420p", cmd)
         self.assertIn("320k", cmd)
+        self.assertIn("-fps_mode", cmd)
         self.assertTrue(any("linear=true" in arg for arg in cmd))
 
 

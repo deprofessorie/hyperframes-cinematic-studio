@@ -75,7 +75,7 @@ def build_pass2_cmd(
     return [
         ffmpeg_bin, "-y", "-i", str(input_mp4),
         "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(fps), "-vsync", "cfr",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(fps), "-fps_mode", "cfr",
         "-af", af,
         "-c:a", "aac", "-b:a", "320k",
         "-movflags", "+faststart",
@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
                 [
                     ffmpeg_bin, "-y", "-i", str(raw_mp4),
                     "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2",
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(args.fps), "-vsync", "cfr",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(args.fps), "-fps_mode", "cfr",
                     "-movflags", "+faststart", str(args.output),
                 ],
                 check=True,
